@@ -9,6 +9,14 @@ This service watchdog:
 
 Outcome: fewer hours of degraded performance and quicker visibility when the driver/runtime stack hiccups.
 
+## Screenshots
+
+### Jellyfin error
+![Jellyfin error](images/jellyfin-error-screenshot.png)
+
+### Recovery notification
+![Recovery notification](images/telegram-screenshot.png)
+
 ## References:
 - https://github.com/NVIDIA/nvidia-container-toolkit/issues/48
 - https://github.com/NVIDIA/nvidia-docker/issues/1730#issue-1573551271
@@ -40,13 +48,19 @@ Copy `.env.example` to `.env` and adjust. Only set what you need; unspecified va
 Notes:
 - If `ENABLE_TELEGRAM_NOTIFICATION` is false (or unset) notifications are skipped.
 - If token or chat id are missing a single log line records the omission; subsequent messages are suppressed.
+- This script does not receive any commands from telegram, there is no plan to add this duo safety reasons (script runs as sudo).
 
 ## Quick Install
 Path MUST NOT contain spaces (installer aborts if it does).
 
 ```bash
-git clone <repo> docker-gpu-monitor
-cd docker-gpu-monitor
+# 1) Copy example env file (only needed first time)
+cp .env.example .env
+
+# 2) Edit .env and adjust any values (container name, intervals, telegram vars...)
+nano .env   # or: nano .env
+
+# 3) Run installer (creates/updates systemd service)
 sudo ./install.sh install
 ```
 
